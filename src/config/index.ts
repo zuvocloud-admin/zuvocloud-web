@@ -1,0 +1,9 @@
+export { siteConfig } from "@/config/site";
+export { trainingConfig } from "@/config/training";
+export { curriculumConfig } from "@/config/curriculum";
+export { projectsConfig } from "@/config/projects";
+export { trainerConfig } from "@/config/trainer";
+export { masterclassConfig } from "@/config/masterclass";
+export { faqsConfig } from "@/config/faqs";
+export { navigationConfig } from "@/config/navigation";
+export { registrationConfig } from "@/config/registration";

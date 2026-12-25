@@ -5,17 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { navigationConfig } from "@/config/navigation";
 
-const navLinks = [
-  { name: "Services", href: "#services" },
-  { name: "Why Us", href: "#why-choose-us" },
-  { name: "Technologies", href: "#technologies" },
-  { name: "Solutions", href: "#solutions" },
-  { name: "Case Studies", href: "#case-studies" },
-  { name: "Clients", href: "/clients" },
-  { name: "Process", href: "#process" },
-  { name: "About", href: "#about" },
-];
+const navLinks = navigationConfig.mainSite.headerLinks;
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -47,6 +39,16 @@ export function Navbar() {
       if (target) {
         target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
+    }
+  };
+
+  const handleContactAction = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    setIsOpen(false);
+    if (pathname !== "/") {
+      router.push("/#contact");
+    } else {
+      document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -92,10 +94,7 @@ export function Navbar() {
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-4">
             <Button
-              onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
-                e.preventDefault();
-                document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
-              }}
+              onClick={handleContactAction}
               variant="outline"
               className="rounded-full border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-900/50 hover:border-zinc-700 font-medium group text-sm"
             >
@@ -135,11 +134,7 @@ export function Navbar() {
                 </a>
               ))}
               <Button
-                onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
-                  e.preventDefault();
-                  setIsOpen(false);
-                  document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
-                }}
+                onClick={handleContactAction}
                 className="w-full rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-black font-semibold mt-2 py-5"
               >
                 Book a Discovery Call

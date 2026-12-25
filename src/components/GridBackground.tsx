@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 
 export function GridBackground() {
   const [mounted, setMounted] = useState(false);
@@ -12,6 +12,7 @@ export function GridBackground() {
   const springConfig = { damping: 25, stiffness: 250, mass: 0.5 };
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
+  const spotlightBackground = useMotionTemplate`radial-gradient(600px circle at ${smoothX}px ${smoothY}px, rgba(16,185,129,0.06), transparent 70%)`;
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -37,15 +38,10 @@ export function GridBackground() {
 
   return (
     <div className="fixed inset-0 -z-50 h-full w-full bg-[#030408] overflow-hidden">
-      {/* Dynamic spotlight spotlight following the mouse */}
+      {/* Dynamic spotlight following the mouse */}
       <motion.div
-        className="pointer-events-none absolute -inset-[300px] z-10 bg-[radial-gradient(600px_circle_at_var(--x)_var(--y),rgba(16,185,129,0.06),transparent_70%)]"
-        style={
-          {
-            "--x": `${smoothX}px`,
-            "--y": `${smoothY}px`,
-          } as React.CSSProperties
-        }
+        className="pointer-events-none absolute inset-0 z-10"
+        style={{ background: spotlightBackground }}
       />
 
       {/* Grid pattern */}

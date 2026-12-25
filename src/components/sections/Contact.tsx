@@ -18,6 +18,7 @@ export function Contact() {
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [confirmationNote, setConfirmationNote] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -41,6 +42,9 @@ export function Contact() {
 
       const data = await response.json();
       if (response.ok) {
+        setConfirmationNote(
+          data.confirmationSent === false && data.message ? data.message : ""
+        );
         setStatus("success");
       } else {
         setStatus("error");
@@ -55,7 +59,7 @@ export function Contact() {
   return (
     <section id="contact" className="py-24 border-t border-zinc-900 bg-[#04060a]/30 relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <h2 className="text-xs font-semibold text-emerald-400 uppercase tracking-widest">Connect</h2>
@@ -68,7 +72,7 @@ export function Contact() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
+
           {/* Left: Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -91,7 +95,7 @@ export function Contact() {
                   <div>
                     <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Email Us</p>
                     <a href="mailto:hello@zuvocloud.com" className="text-sm font-semibold hover:text-white transition-colors">
-                      hello@zuvocloud.com
+                      jitendra@zuvocloud.com
                     </a>
                   </div>
                 </div>
@@ -115,7 +119,8 @@ export function Contact() {
                   <div>
                     <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider">Our HQ</p>
                     <p className="text-sm font-semibold leading-relaxed">
-                      ZuvoCloud Towers, Malviya Nagar,<br />
+                      Capital Highstreet Mall, Apparel Park,<br />
+                      Mahal Road, Jagatpura,<br />
                       Jaipur, Rajasthan, 302017 India
                     </p>
                   </div>
@@ -158,9 +163,15 @@ export function Contact() {
                     <p className="text-zinc-400 text-sm max-w-md leading-relaxed">
                       Thank you for connecting with ZuvoCloud. A principal software engineer has been assigned to review your spec requirements and will contact you via email shortly.
                     </p>
+                    {confirmationNote && (
+                      <p className="text-amber-400 text-xs max-w-md leading-relaxed">
+                        {confirmationNote}
+                      </p>
+                    )}
                     <Button
                       onClick={() => {
                         setFormData({ name: "", email: "", company: "", projectType: "saas", message: "" });
+                        setConfirmationNote("");
                         setStatus("idle");
                       }}
                       className="rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-850 font-medium px-6 py-5 mt-4"
