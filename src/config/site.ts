@@ -27,7 +27,7 @@ export const siteConfig: SiteConfig = {
     brandInitials: "JS",
     brandSubtitle: "GenAI & AI Application Engineering Training",
     // email: "Jitendra.ejb@gmail.com",
-    email: "rajeshpushp94@gmail.com",
+    email: "zuvocloud@gmail.com",
     phone: "+91 9694879050",
     phoneHref: "+919694879050",
     whatsappHref: "https://wa.me/919694879050",
